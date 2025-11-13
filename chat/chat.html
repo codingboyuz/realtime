@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>WebSocket Test</title>
+</head>
+<body>
+    <h1>WebSocket Test Page</h1>
+    <script>
+        const socket = new WebSocket("ws://127.0.0.1:8080/ws/chat/");
+
+        socket.onopen = function() {
+            console.log("✅ WebSocket connected");
+        };
+
+        socket.onmessage = function(e) {
+            const data = JSON.parse(e.data);
+            console.log("📩 Received:", data.message);
+        };
+
+        socket.onerror = function(e) {
+            console.error("❌ WebSocket error:", e);
+        };
+
+        socket.onclose = function() {
+            console.log("🔒 WebSocket closed");
+        };
+
+        // DRF orqali xabar yuborish
+        setTimeout(() => {
+            fetch("http://127.0.0.1:8080/send/", {
+                method: "POST",
+                headers: {"Content-Type": "application/json"},
+                body: JSON.stringify({"message": "Salom, realtime chat!"})
+            })
+        }, 2000);
+    </script>
+</body>
+</html>
